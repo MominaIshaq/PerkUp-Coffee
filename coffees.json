@@ -1,0 +1,50 @@
+[
+  {
+    "id": 1,
+    "name": "Espresso",
+    "description": "Rich and intense, a classic shot of pure coffee energy.",
+    "image": "images/img2.jfif",
+    "category": "Hot",
+    "price": 2.5
+  },
+  {
+    "id": 2,
+    "name": "Cappuccino",
+    "description": "Smooth espresso topped with velvety steamed milk foam.",
+    "image": "images/img3.jpg",
+    "category": "Hot",
+    "price": 3.5
+  },
+  {
+    "id": 3,
+    "name": "Latte",
+    "description": "Creamy and comforting, with steamed milk blended with espresso.",
+    "image": "images/img4.jpg",
+    "category": "Hot",
+    "price": 3.75
+  },
+  {
+    "id": 4,
+    "name": "Cold Brew",
+    "description": "Cold steeped for a smooth, mellow flavor sensation.",
+    "image": "images/img5.jpg",
+    "category": "Cold",
+    "price": 4.0
+  },
+  {
+    "id": 5,
+    "name": "Mocha",
+    "description": "Chocolate and espresso come together for a delicious treat.",
+    "image": "images/img6.webp",
+    "category": "Hot",
+    "price": 4.25
+  },
+  {
+    "id": 6,
+    "name": "Americano",
+    "description": "Espresso diluted with hot water for a smoother taste.",
+    "image": "images/img2.jfif",
+    "category": "Hot",
+    "price": 3.0
+  }
+]

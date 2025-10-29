@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+   <meta name="description" content="This website is for coffe lovers">
+  <title>PerkUp Coffee</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap"
+    rel="stylesheet" />
+  <!-- Favicon: simple coffee cup SVG as data URL for brand feel -->
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="12" fill="%236F4E37"/%3E%3Cpath d="M44 24H20v14a10 10 0 0 0 10 10h4a10 10 0 0 0 10-10V24z" fill="%23F5E6CA"/%3E%3Cpath d="M44 28h4a6 6 0 0 1 0 12h-4" stroke="%23F5E6CA" stroke-width="4" fill="none"/%3E%3C/svg%3E'>
+</head>
+
+<body>
+
+  <header id="header" class="fixed">
+    <nav class="navbar">
+      <div class="logo">PerkUp Coffee</div>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
+        <i class="bi bi-list" aria-hidden="true"></i>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#coffees">Our Coffees</a></li>
+        <li><a href="#map">Locations</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <button id="cart-button" class="cart-button" aria-label="Open cart">
+        <i class="bi bi-cart3 me-1" aria-hidden="true"></i> Cart <span id="cart-count" class="cart-count">0</span>
+      </button>
+    </nav>
+    <section id="hero" class="hero-section">
+      <div class="slider">
+        <video autoplay muted loop class="background-video">
+          <source src="cofee beans.mp4" type="video/mp4" />
+          Sorry, your browser doesn't support the video tag.
+        </video>
+        <div class="hero-overlay" aria-hidden="true"></div>
+        <div class="slider-content">
+          <h1 class="fade-in">Welcome to PerkUp Coffee</h1>
+          <p class="fade-in delay">Experience the aroma of freshly brewed perfection</p>
+          <!-- CTA: Guide users into the shop section -->
+          <a href="#coffees" class="btn btn-lg  mt-3" id="hero-cta" aria-label="Shop coffee now">Shop Now</a>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <div class="promo-banner">
+    <p><strong>Autumn Special:</strong> Get 10% off on all seasonal blends! Use code <strong>AUTUMN10</strong>.</p>
+  </div>
+
+  <div class="container mt-3">
+    <div id="daily-offer" class="alert alert-warning text-center" role="alert"></div>
+  </div>
+
+  <main>
+    <section id="coffees" class="coffees-section">
+      <h2>Our Coffee Selection</h2>
+      <div class="container">
+        <div class="row g-2 align-items-center mb-3">
+          <div class="col-12 col-md-4">
+            <input id="search-input" class="form-control" type="search" placeholder="Search coffee by name..." />
+          </div>
+          <div class="col-12 col-md-8 d-flex justify-content-md-end">
+            <div class="sort-wrap d-flex align-items-center gap-2">
+              <label for="sort-select" class="mb-0">Sortby:</label>
+              <select id="sort-select" class="form-select form-select-sm">
+                <option value="default">Default</option>
+                <option value="name-asc">Name (A–Z)</option>
+                <option value="name-desc">Name (Z–A)</option>
+                <option value="price-asc">Price (Low–High)</option>
+                <option value="price-desc">Price (High–Low)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="category-filters" class="category-filters mb-2"></div>
+        <div class="form-check form-switch mb-3">
+          <input class="form-check-input" type="checkbox" role="switch" id="show-favorites">
+          <label class="form-check-label" for="show-favorites">Show Favorites Only</label>
+        </div>
+      </div>
+      <div class="cards-container" id="coffee-cards"></div>
+    </section>
+
+   
+
+    <!-- About Coffee Section -->
+    <section id="about-coffee" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-4"><i class="bi bi-cup-hot me-2" aria-hidden="true"></i>About Coffee</h2>
+        <div class="row align-items-center g-4">
+          <div class="col-12 col-lg-6">
+            <h3 class="h5 mb-2" style="color:#6f4e37;">A Brief History</h3>
+            <p class="lead" style="color:#4b2e00;">
+              Coffee has a rich history that traces back to ancient Ethiopia and traveled across the world, inspiring culture,
+              conversation, and creativity.
+            </p>
+            <p class="mb-0" style="color:#4b2e00;">
+              Today, coffee is enjoyed in countless forms—shared in cafés, brewed at home, and celebrated in every cup.
+            </p>
+          </div>
+          <div class="col-12 col-lg-3">
+            <img src="images/img9.jfif" class="img-fluid rounded shadow" alt="Coffee beans" loading="lazy">
+          </div>
+          <div class="col-12 col-lg-3">
+            <img src="images/img8.jfif" class="img-fluid rounded shadow" alt="Latte art" loading="lazy">
+          </div>
+        </div>
+        <!-- Contact Information Section (Static) -->
+        <div class="row text-center mt-4 g-3">
+          <div class="col-12 col-md-3">
+            <div class="p-3 border rounded h-100">
+              <i class="bi bi-geo-alt text-danger"></i>
+              <div class="fw-bold">Address</div>
+              <div>123 Bean Street, Roast City</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="p-3 border rounded h-100">
+              <i class="bi bi-clock text-primary"></i>
+              <div class="fw-bold">Hours</div>
+              <div>Mon–Sat: 8am – 8pm</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="p-3 border rounded h-100">
+              <i class="bi bi-envelope text-success"></i>
+              <div class="fw-bold">Email</div>
+              <div>hello@perkup.coffee</div>
+            </div>
+          </div>
+          <div class="col-12 col-md-3">
+            <div class="p-3 border rounded h-100">
+              <i class="bi bi-telephone text-warning"></i>
+              <div class="fw-bold">Phone</div>
+              <div>+1 (555) 123-4567</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Coffee Types / Categories Section -->
+    <section id="coffee-types" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Coffee Types</h2>
+        <!-- Created static info cards using Bootstrap grid -->
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm type-card">
+              <img src="images/img2.jfif" class="card-img-top uniform-image" alt="Espresso" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Espresso</h5>
+                <p class="card-text">A strong, concentrated shot with a bold flavor.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm type-card">
+              <img src="images/img3.jpg" class="card-img-top uniform-image" alt="Cappuccino" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Cappuccino</h5>
+                <p class="card-text">Espresso with steamed milk and a layer of foam.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm type-card">
+              <img src="images/img4.jpg" class="card-img-top uniform-image" alt="Latte" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Latte</h5>
+                <p class="card-text">Smooth espresso blended with creamy steamed milk.</p>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="card h-100 shadow-sm type-card">
+              <img src="images/img5.jpg" class="card-img-top uniform-image" alt="Americano" loading="lazy">
+              <div class="card-body">
+                <h5 class="card-title">Americano</h5>
+                <p class="card-text">Espresso topped with hot water for a milder taste.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brewing Tips Section -->
+    <section id="brewing-tips" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-4">Brewing Tips</h2>
+        <p class="text-center mb-4">Brew it like a barista at home!</p>
+        <div class="row g-4">
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 border rounded h-100 text-center">
+              <i class="bi bi-cup-hot fs-1 text-warning"></i>
+              <h6 class="mt-2">Fresh Beans</h6>
+              <p class="mb-0">Use freshly roasted beans for the best flavor.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 border rounded h-100 text-center">
+              <i class="bi bi-droplet fs-1 text-warning"></i>
+              <h6 class="mt-2">Water Quality</h6>
+              <p class="mb-0">Filtered water makes a noticeable difference.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 border rounded h-100 text-center">
+              <i class="bi bi-alarm fs-1 text-warning"></i>
+              <h6 class="mt-2">Timing</h6>
+              <p class="mb-0">Brew time matters—avoid over-extraction.</p>
+            </div>
+          </div>
+          <div class="col-12 col-md-6 col-lg-3">
+            <div class="p-3 border rounded h-100 text-center">
+              <i class="bi bi-thermometer-half fs-1 text-warning"></i>
+              <h6 class="mt-2">Temperature</h6>
+              <p class="mb-0">Aim for ~92–96°C (197–205°F) water.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Our Story / About Us Section -->
+    <section id="our-story" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Our Story</h2>
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-6">
+            <img src="images/img6.webp" class="img-fluid rounded shadow" alt="Our coffee shop">
+          </div>
+          <div class="col-12 col-lg-6">
+            <p class="lead" style="color:#4b2e00;">
+              We started with a simple mission: serve coffee that brings people together.
+              From sourcing quality beans to crafting comforting spaces, our passion is in every cup.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-5 bg-light">
+      <div class="container">
+        <h2 class="text-center mb-4">What Our Customers Say</h2>
+
+        <!-- Beginner note: We use Bootstrap's Carousel. Each slide contains up to 3 cards.
+             Using responsive display classes so:
+             - Mobile: only the first card shows
+             - Tablet (md): 2 cards show
+             - Desktop (lg+): 3 cards show -->
+        <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
+          <!-- Dots for manual control -->
+          <div class="carousel-indicators">
+            <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+          </div>
+
+          <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active">
+              <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“Best latte in town. Cozy vibes and friendly staff. Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores ipsa neque harum magni iste, obcaecati earum consequuntur quo laudantium consectetur id nesciunt voluptates modi sit iure nisi nobis facilis asperiores.”</p>
+                      <small class="text-muted">— Ayesha</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“Their espresso is rich and smooth. Perfect start to my day. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laboriosam autem quae cumque quam blanditiis alias expedita placeat fuga! Tenetur, sed quas! Obcaecati, ex corporis fugiat distinctio aut culpa consectetur minima?”</p>
+                      <small class="text-muted">— Omar</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-none d-lg-block">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“Love the aroma and the seasonal specials! Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio quibusdam ex tempore laborum vero odio. Eum, molestiae mollitia impedit porro rerum dolor excepturi tempora voluptas? Aliquam temporibus sunt cupiditate dignissimos!”</p>
+                      <small class="text-muted">— Fatima</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item">
+              <div class="row g-4">
+                <div class="col-12 col-md-6 col-lg-4">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“Warm atmosphere and the cappuccino foam is perfect. Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae repellendus doloremque veniam molestias voluptatum nostrum incidunt ad quae, minima, labore esse modi. Quidem temporibus, saepe ipsum sit veritatis amet reprehenderit. ”</p>
+                      <small class="text-muted">— Zainab</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“Great beans and friendly baristas—highly recommend. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo, necessitatibus ipsum. Dolor dolores tenetur aperiam vitae nemo neque expedita molestiae id accusamus minima? Doloremque, molestiae? Veritatis eius eligendi autem nostrum! ”</p>
+                      <small class="text-muted">— Ali</small>
+                    </div>
+                  </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4 d-none d-lg-block">
+                  <div class="card h-100 shadow-sm">
+                    <div class="card-body">
+                      <p class="fst-italic mb-1">“My go-to place for cold brew—smooth and refreshing. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto molestias ea dicta nam voluptatum, voluptatibus eligendi ipsa quibusdam quod, distinctio dolores natus odio ducimus debitis officiis adipisci. Qui, accusantium ullam.”</p>
+                      <small class="text-muted">— Sara</small>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Arrows for manual control -->
+          <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev" aria-label="Previous slide">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+          </button>
+          <button class="carousel-control-next" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="next" aria-label="Next slide">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">Gallery</h2>
+        <div class="row g-3">
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img7.jfif" class="img-fluid rounded shadow-sm" alt="Coffee beans on burlap" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img9.jfif" class="img-fluid rounded shadow-sm" alt="Roasted coffee beans closeup" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img8.jfif" class="img-fluid rounded shadow-sm" alt="Pouring milk for latte art" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img14.jfif" class="img-fluid rounded shadow-sm" alt="Latte in ceramic cup" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img11.jfif" class="img-fluid rounded shadow-sm" alt="Espresso shot" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img12.jfif" class="img-fluid rounded shadow-sm" alt="Cappuccino with foam" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img13.jfif" class="img-fluid rounded shadow-sm" alt="Latte cup top view" loading="lazy"></div>
+          <div class="col-12 col-sm-6 col-md-3"><img src="images/img10.jfif" class="img-fluid rounded shadow-sm" alt="Cold brew glass with ice" loading="lazy"></div>
+        </div>
+      </div>
+    </section>
+
+   
+
+    <!-- FAQ Section (Bootstrap Accordion) -->
+    <section id="faq" class="py-5">
+      <div class="container">
+        <h2 class="text-center mb-4">FAQ</h2>
+        <div class="accordion shadow-sm" id="faqAccordion">
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q1h">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#q1" aria-expanded="true" aria-controls="q1">
+                What is the best way to store coffee beans?
+              </button>
+            </h2>
+            <div id="q1" class="accordion-collapse collapse show" aria-labelledby="q1h" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Keep beans in an airtight container, away from light and heat.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q2h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q2" aria-expanded="false" aria-controls="q2">
+                How many cups are safe per day?
+              </button>
+            </h2>
+            <div id="q2" class="accordion-collapse collapse" aria-labelledby="q2h" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Most adults enjoy 2–4 cups comfortably. Listen to your body.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q3h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q3" aria-expanded="false" aria-controls="q3">
+                Do grind sizes matter?
+              </button>
+            </h2>
+            <div id="q3" class="accordion-collapse collapse" aria-labelledby="q3h" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Yes—use coarse for French press and fine for espresso.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h2 class="accordion-header" id="q4h">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#q4" aria-expanded="false" aria-controls="q4">
+                Whole beans or ground coffee?
+              </button>
+            </h2>
+            <div id="q4" class="accordion-collapse collapse" aria-labelledby="q4h" data-bs-parent="#faqAccordion">
+              <div class="accordion-body">Whole beans stay fresher longer; grind just before brewing.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="map-section">
+      <div class="container">
+        <h2>Find Us</h2>
+        <div class="row justify-content-center">
+          <div class="col-12 col-lg-10">
+            <div class="ratio ratio-16x9">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019705026468!2d-122.42177852335373!3d37.7772290120918!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8085808c2ed8b9a1%3A0xbbe7f7f9a9c2c8df!2sCoffee%20Shop!5e0!3m2!1sen!2sus!4v1710000000000!5m2!1sen!2sus"
+                style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+                aria-label="Google Map showing coffee shop location"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <br>
+    <br>
+    <section id="contact" class="contact-section">
+      <div class="container">
+        <h2>Contact Us & Feedback</h2>
+        <div class="row justify-content-center">
+          <div class="col-12 col-md-10 col-lg-8">
+            <div class="card shadow contact-card">
+              <div class="card-body p-4">
+                <form id="contact-form" novalidate>
+                  <label for="name"><i class="bi bi-person me-1" aria-hidden="true"></i> Name:</label>
+                  <input type="text" id="name" name="name" class="form-control mb-1" required placeholder="Your name" />
+                  <small class="text-danger d-block mb-2" id="error-name" aria-live="polite"></small>
+
+                  <label for="email"><i class="bi bi-envelope me-1" aria-hidden="true"></i> Email:</label>
+                  <input type="email" id="email" name="email" class="form-control mb-1" required
+                    placeholder="you@example.com" />
+                  <small class="text-danger d-block mb-2" id="error-email" aria-live="polite"></small>
+
+                  <label for="message"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i> Message / Feedback:</label>
+                  <textarea id="message" name="message" rows="5" class="form-control mb-1" required
+                    placeholder="Your message here..."></textarea>
+                  <small class="text-danger d-block mb-2" id="error-message" aria-live="polite"></small>
+
+                  <button type="submit" class="btn btn-primary" id="contact-submit">Submit</button>
+                </form>
+                <div id="form-success" class="alert alert-success mt-3 hidden">Thank you for your feedback!</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+ 
+  <footer class="footer">
+    <div class="container text-center">
+      <p class="mb-2">© <span id="year"></span> PerkUp Coffee. All rights reserved.</p>
+      <div class="mt-3">
+        <div class="quick-links d-flex justify-content-center gap-3 small">
+          <a href="#hero" class="link-light text-decoration-none">Home</a>
+          <a href="#coffees" class="link-light text-decoration-none">Our Coffees</a>
+          <a href="#contact" class="link-light text-decoration-none">Contact</a>
+        </div>
+        <div class="social mt-2 d-flex justify-content-center gap-3">
+          <a href="#" aria-label="Facebook" class="link-light"><i class="bi bi-facebook"></i></a>
+          <a href="#" aria-label="Instagram" class="link-light"><i class="bi bi-instagram"></i></a>
+          <a href="#" aria-label="Twitter" class="link-light"><i class="bi bi-twitter-x"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+  <!-- Go to Top Button -->
+  <button id="back-to-top" class="back-to-top" aria-label="Back to top">
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+  <div id="cart-modal" class="cart-modal hidden" aria-hidden="true" role="dialog" aria-labelledby="cart-title">
+    <div class="cart-backdrop" id="cart-backdrop"></div>
+    <div class="cart-panel">
+      <div class="cart-header">
+        <h3 id="cart-title">Your Cart</h3>
+        <button id="close-cart" class="close-cart" aria-label="Close cart">×</button>
+      </div>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-footer">
+        <div class="cart-total">Total: $<span id="cart-total">0.00</span></div>
+        <div class="cart-actions">
+          <button id="clear-cart" class="btn-secondary">Clear</button>
+          <button id="checkout" class="btn-primary">Checkout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Details Modal (Bootstrap) -->
+  <div class="modal fade" id="detailsModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="details-title"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <img id="details-image" src="" alt="" class="img-fluid mb-2" />
+          <p id="details-desc"></p>
+          <p><strong>Category:</strong> <span id="details-category"></span></p>
+          <p><strong>Price:</strong> $<span id="details-price"></span></p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+          <button type="button" class="btn btn-primary" id="details-add">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal (Bootstrap) -->
+  <div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-body p-0">
+          <img id="gallery-modal-img" src="" alt="" class="img-fluid rounded" />
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
