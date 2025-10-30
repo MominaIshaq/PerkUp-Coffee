@@ -1,5 +1,3 @@
-// App data source
-// Coffee items will be loaded from coffees.json. Define a safe fallback array.
 let coffeeData = [];
 const defaultCoffeeData = [
   { id: 1, name: 'Espresso', description: 'Rich and intense, a classic shot of pure coffee energy.', image: 'images/img2.jfif', category: 'Hot', price: 2.5 },
@@ -10,41 +8,29 @@ const defaultCoffeeData = [
   { id: 6, name: 'Americano', description: 'Espresso diluted with hot water for a smoother taste.', image: 'images/img2.jfif', category: 'Hot', price: 3.0 }
 ];
 
-// DOM references
 const coffeeCardsContainer = document.getElementById('coffee-cards');
 const categoryFiltersEl = document.getElementById('category-filters');
 const sortSelect = document.getElementById('sort-select');
 const searchInput = document.getElementById('search-input');
 const showFavoritesSwitch = document.getElementById('show-favorites');
 const offerBox = document.getElementById('daily-offer');
-const greetingEl = document.getElementById('greeting');
+// Cache product card DOM nodes to avoid re-creating images and causing flicker
+const cardCache = new Map(); // id -> {card, img, starsWrap, avgEl, favBtn}
 
 let selectedCategory = 'All';
 let sortOption = 'default';
 let searchText = '';
 let favoritesOnly = false;
 
-// Favorites stored in localStorage (array of IDs)
-function loadFavorites() {
-  var raw = localStorage.getItem('favorites');
-  return raw ? JSON.parse(raw) : [];
-}
-function saveFavorites(favs) {
-  localStorage.setItem('favorites', JSON.stringify(favs));
-}
+function loadFavorites(){ const raw = localStorage.getItem('favorites'); return raw ? JSON.parse(raw) : []; }
+function saveFavorites(favs){ localStorage.setItem('favorites', JSON.stringify(favs)); }
 var favorites = loadFavorites();
 
-// Ratings stored in localStorage as object: { [id]: { total: number, count: number } }
-function loadRatings() {
-  var raw = localStorage.getItem('ratings');
-  return raw ? JSON.parse(raw) : {};
-}
-function saveRatings(r) { localStorage.setItem('ratings', JSON.stringify(r)); }
+function loadRatings(){ const raw = localStorage.getItem('ratings'); return raw ? JSON.parse(raw) : {}; }
+function saveRatings(r){ localStorage.setItem('ratings', JSON.stringify(r)); }
 var ratings = loadRatings();
 
-// Using fetch() to load JSON file with coffee data (beginner JSON/fetch example)
 function loadCoffeesFromJSON() {
-  // Try to fetch; if it fails (e.g., running from file://), we keep default data
   return fetch('coffees.json')
     .then(function(res){ return res.json(); })
     .then(function(data){
@@ -73,11 +59,9 @@ function renderFilters() {
   });
 }
 
-// Apply search, category filter, favorites, and sorting
 function applyFiltersAndSort(list) {
   let out = list.slice();
 
-  // Using DOM input to filter by name
   if (searchText && searchText.trim() !== '') {
     var s = searchText.toLowerCase();
     out = out.filter(function(item){ return item.name.toLowerCase().indexOf(s) !== -1; });
@@ -104,106 +88,138 @@ function applyFiltersAndSort(list) {
   return out;
 }
 
-// Helper
 function formatPrice(n) { return n.toFixed(2); }
 
-// Render product cards
+// Create a card once and cache it
+function createCard(coffee) {
+  const card = document.createElement('div');
+  card.className = 'card';
+  card.dataset.id = String(coffee.id);
+
+  var badgeText = '';
+  if (coffee.category === 'Hot') badgeText = 'Hot';
+  if (coffee.id >= 5) badgeText = badgeText || 'New';
+  if (coffee.price >= 4.0) badgeText = badgeText || 'Popular';
+
+  const img = document.createElement('img');
+  img.src = coffee.image;
+  img.alt = coffee.name;
+  // No lazy loading on dynamic product images
+
+  if (badgeText) {
+    var badge = document.createElement('div');
+    badge.className = 'product-badge';
+    badge.textContent = badgeText;
+    card.appendChild(badge);
+  }
+
+  const content = document.createElement('div');
+  content.className = 'card-content';
+
+  const title = document.createElement('h3');
+  title.textContent = coffee.name;
+
+  const desc = document.createElement('p');
+  desc.textContent = coffee.description;
+
+  var starsWrap = document.createElement('div');
+  starsWrap.className = 'stars-wrap';
+  for (var s = 1; s <= 5; s++) {
+    var starBtn = document.createElement('button');
+    starBtn.innerHTML = '<i class="bi bi-star"></i>';
+    starBtn.style.background = 'transparent';
+    starBtn.style.border = 'none';
+    starBtn.style.cursor = 'pointer';
+    starBtn.setAttribute('data-id', String(coffee.id));
+    starBtn.setAttribute('data-rate', String(s));
+    starsWrap.appendChild(starBtn);
+  }
+  var avgEl = document.createElement('div');
+  avgEl.className = 'avg-rating';
+  avgEl.style.color = '#6f4e37';
+  avgEl.style.fontSize = '0.9rem';
+
+  // Favorite toggle
+  var favBtn = document.createElement('button');
+  var isFav = favorites.indexOf(coffee.id) !== -1;
+  favBtn.className = 'fav-btn';
+  favBtn.setAttribute('aria-pressed', isFav ? 'true' : 'false');
+  favBtn.setAttribute('data-fav-id', String(coffee.id));
+  favBtn.innerHTML = isFav ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+
+  const footer = document.createElement('div');
+  footer.className = 'card-footer';
+
+  const price = document.createElement('span');
+  price.className = 'price';
+  price.textContent = '$' + formatPrice(coffee.price);
+
+  const btn = document.createElement('button');
+  btn.className = 'btn-add';
+  btn.textContent = 'Add to Cart';
+  btn.dataset.id = String(coffee.id);
+
+  var detailsBtn = document.createElement('button');
+  detailsBtn.className = 'btn btn-sm btn-outline-primary';
+  detailsBtn.textContent = 'Details';
+  detailsBtn.setAttribute('data-details-id', String(coffee.id));
+
+  content.appendChild(title);
+  content.appendChild(desc);
+  content.appendChild(starsWrap);
+  content.appendChild(avgEl);
+  content.appendChild(favBtn);
+  footer.appendChild(price);
+  footer.appendChild(btn);
+  footer.appendChild(detailsBtn);
+
+  card.appendChild(img);
+  card.appendChild(content);
+  card.appendChild(footer);
+
+  cardCache.set(coffee.id, { card, img, starsWrap, avgEl, favBtn });
+  updateStarsAndAverage(coffee.id, starsWrap, avgEl);
+  return card;
+}
+
+// Render product cards: reuse cached nodes and reorder without recreating
 function renderCards() {
-  // Used DOM manipulation to display all cards by default
-  coffeeCardsContainer.innerHTML = '';
   const list = applyFiltersAndSort(coffeeData);
+  const idsToShow = new Set(list.map(function(c){ return c.id; }));
 
+  // Ensure cards exist in cache for items to show
   list.forEach(function(coffee){
-    const card = document.createElement('div');
-    card.className = 'card';
-
-    // Badge logic: Hot (category), New (recent id), Popular (higher price)
-    var badgeText = '';
-    if (coffee.category === 'Hot') badgeText = 'Hot';
-    if (coffee.id >= 5) badgeText = badgeText || 'New';
-    if (coffee.price >= 4.0) badgeText = badgeText || 'Popular';
-
-    const img = document.createElement('img');
-    img.src = coffee.image;
-    img.alt = coffee.name;
-    img.loading = 'lazy'; // performance: lazy-load product images
-
-    if (badgeText) {
-      var badge = document.createElement('div');
-      badge.className = 'product-badge';
-      badge.textContent = badgeText;
-      card.appendChild(badge);
+    if (!cardCache.has(coffee.id)) {
+      createCard(coffee);
+    } else {
+      // Update any dynamic texts that might have changed (name/desc/price) without touching image
+      var cached = cardCache.get(coffee.id);
+      if (cached && cached.card) {
+        var t = cached.card.querySelector('h3'); if (t) t.textContent = coffee.name;
+        var d = cached.card.querySelector('p'); if (d) d.textContent = coffee.description;
+        var p = cached.card.querySelector('.price'); if (p) p.textContent = '$' + formatPrice(coffee.price);
+      }
     }
-
-    const content = document.createElement('div');
-    content.className = 'card-content';
-
-    const title = document.createElement('h3');
-    title.textContent = coffee.name;
-
-    const desc = document.createElement('p');
-    desc.textContent = coffee.description;
-
-    // Rating UI (1-5 stars) - Beginner arrays, events, localStorage
-    var starsWrap = document.createElement('div');
-    // Build 5 clickable stars
-    for (var s = 1; s <= 5; s++) {
-      var starBtn = document.createElement('button');
-      // Use Bootstrap Icons for stars
-      starBtn.innerHTML = '<i class="bi bi-star"></i>';
-      starBtn.style.background = 'transparent';
-      starBtn.style.border = 'none';
-      starBtn.style.cursor = 'pointer';
-      starBtn.setAttribute('data-id', String(coffee.id));
-      starBtn.setAttribute('data-rate', String(s));
-      starsWrap.appendChild(starBtn);
-    }
-    var avgEl = document.createElement('div');
-    avgEl.style.color = '#6f4e37';
-    avgEl.style.fontSize = '0.9rem';
-
-    // Favorite toggle
-    var favBtn = document.createElement('button');
-    favBtn.className = 'btn btn-sm ' + (favorites.indexOf(coffee.id) !== -1 ? 'btn-warning' : 'btn-outline-warning');
-    favBtn.textContent = (favorites.indexOf(coffee.id) !== -1 ? '★ Favorite' : '☆ Favorite');
-    favBtn.setAttribute('data-fav-id', String(coffee.id));
-
-    const footer = document.createElement('div');
-    footer.className = 'card-footer';
-
-    const price = document.createElement('span');
-    price.className = 'price';
-    price.textContent = '$' + formatPrice(coffee.price);
-
-    const btn = document.createElement('button');
-    btn.className = 'btn-add';
-    btn.textContent = 'Add to Cart';
-    btn.dataset.id = String(coffee.id);
-
-    // Details button (Bootstrap modal)
-    var detailsBtn = document.createElement('button');
-    detailsBtn.className = 'btn btn-sm btn-outline-primary';
-    detailsBtn.textContent = 'Details';
-    detailsBtn.setAttribute('data-details-id', String(coffee.id));
-
-    content.appendChild(title);
-    content.appendChild(desc);
-    content.appendChild(starsWrap);
-    content.appendChild(avgEl);
-    content.appendChild(favBtn);
-    footer.appendChild(price);
-    footer.appendChild(btn);
-    footer.appendChild(detailsBtn);
-
-    card.appendChild(img);
-    card.appendChild(content);
-    card.appendChild(footer);
-
-    coffeeCardsContainer.appendChild(card);
-
-    // Fixed missing updateStarsAndAverage() function
-    updateStarsAndAverage(coffee.id, starsWrap, avgEl);
   });
+
+  // Rebuild container order using existing nodes (no image reload)
+  const frag = document.createDocumentFragment();
+  list.forEach(function(c){
+    var cached = cardCache.get(c.id);
+    if (cached && cached.card) {
+      cached.card.style.display = '';
+      frag.appendChild(cached.card);
+    }
+  });
+  // Hide cards not in the list (remain in cache)
+  cardCache.forEach(function(entry, id){
+    if (!idsToShow.has(id) && entry && entry.card) {
+      entry.card.style.display = 'none';
+    }
+  });
+  // Replace children with stable nodes
+  coffeeCardsContainer.textContent = '';
+  coffeeCardsContainer.appendChild(frag);
 }
 
 // Category chips
@@ -216,36 +232,27 @@ categoryFiltersEl.addEventListener('click', function(e) {
   }
 });
 
-// Sort dropdown
-// Sort by dropdown using array sort()
 sortSelect.addEventListener('change', function(e) {
   sortOption = e.target.value;
   renderCards();
 });
 
-// Single dropdown controls all sorting (A–Z, Z–A, Price)
-
-// Search input: show only matching cards, clear to show all
 if (searchInput) searchInput.addEventListener('input', function(){
   searchText = searchInput.value || '';
   renderCards();
 });
 
-// Favorites switch
 if (showFavoritesSwitch) showFavoritesSwitch.addEventListener('change', function(){
   favoritesOnly = showFavoritesSwitch.checked;
   renderCards();
 });
 
-// Contact form submission - Save data to localStorage
-// Form data saved to localStorage
 const contactForm = document.getElementById('contact-form');
 const formSuccessMsg = document.getElementById('form-success');
 
 contactForm.addEventListener('submit', function(event) {
   event.preventDefault();
 
-  // Inline validation
   var errorName = document.getElementById('error-name');
   var errorEmail = document.getElementById('error-email');
   var errorMessage = document.getElementById('error-message');
@@ -270,7 +277,6 @@ contactForm.addEventListener('submit', function(event) {
   if (!formData.message) { if (errorMessage) errorMessage.textContent = 'Please enter a message.'; valid = false; }
   if (!valid) { return; }
 
-  // Show loading spinner and disable button
   var submitBtn = document.getElementById('contact-submit');
   var prevHTML = '';
   if (submitBtn) {
@@ -283,7 +289,6 @@ contactForm.addEventListener('submit', function(event) {
   savedData.push(formData);
   localStorage.setItem('contactFeedback', JSON.stringify(savedData));
 
-  // Small delay to show spinner
   setTimeout(function(){
     contactForm.reset();
     formSuccessMsg.classList.remove('hidden');
@@ -297,17 +302,13 @@ contactForm.addEventListener('submit', function(event) {
     formSuccessMsg.classList.add('hidden');
   }, 4000);
 
-  // Display user's name after form submit
-  updateGreetingFromContact();
 });
 
-// Smooth scrolling for nav links
 document.querySelectorAll('.nav-links a').forEach(function(anchor){
   anchor.addEventListener('click', function(e) {
     e.preventDefault();
     const targetID = this.getAttribute('href').substring(1);
     document.getElementById(targetID).scrollIntoView({behavior: 'smooth'});
-    // Close mobile menu after click
     var nav = document.getElementById('primary-navigation');
     var toggle = document.getElementById('nav-toggle');
     if (nav && nav.classList.contains('open')) {
@@ -317,7 +318,6 @@ document.querySelectorAll('.nav-links a').forEach(function(anchor){
   });
 });
 
-// Mobile nav toggle
 var navToggleBtn = document.getElementById('nav-toggle');
 if (navToggleBtn) {
   navToggleBtn.addEventListener('click', function(){
@@ -328,7 +328,6 @@ if (navToggleBtn) {
   });
 }
 
-// Active nav link on scroll
 var sections = ['hero','coffees','map','contact'];
 var navLinks = Array.from(document.querySelectorAll('.nav-links a'));
 function setActiveLink() {
@@ -347,7 +346,6 @@ function setActiveLink() {
 window.addEventListener('scroll', setActiveLink);
 window.addEventListener('load', setActiveLink);
 
-// CART
 const cartButton = document.getElementById('cart-button');
 const cartModal = document.getElementById('cart-modal');
 const cartBackdrop = document.getElementById('cart-backdrop');
@@ -449,32 +447,41 @@ function clearCart() { cart = []; saveCart(); renderCart(); }
 function openCart() { cartModal.classList.remove('hidden'); cartModal.setAttribute('aria-hidden', 'false'); }
 function closeCart() { cartModal.classList.add('hidden'); cartModal.setAttribute('aria-hidden', 'true'); }
 
-// Card actions: add to cart, rate, favorite, details
 coffeeCardsContainer.addEventListener('click', function(e) {
   var target = e.target;
-  // Add to cart (robust for inner spans/icons)
   var addBtn = target.closest && target.closest('.btn-add');
   if (addBtn) {
     var id = Number(addBtn.dataset.id);
     addToCart(id);
     return;
   }
-  // Rating: find any element with data-rate
   var rateEl = target.closest && target.closest('[data-rate]');
   if (rateEl) {
     var idR = Number(rateEl.getAttribute('data-id'));
     var rate = Number(rateEl.getAttribute('data-rate'));
+    // Update ratings state and only refresh stars/average in this card
     rateCoffee(idR, rate);
+    var cardEl = rateEl.closest && rateEl.closest('.card');
+    if (cardEl) {
+      var starsWrap = cardEl.querySelector('.stars-wrap');
+      var avgEl = cardEl.querySelector('.avg-rating');
+      if (starsWrap && avgEl) { updateStarsAndAverage(idR, starsWrap, avgEl); }
+    }
     return;
   }
-  // Favorite toggle
   var favEl = target.closest && target.closest('[data-fav-id]');
   if (favEl) {
     var fid = Number(favEl.getAttribute('data-fav-id'));
-    toggleFavorite(fid);
+    // Toggle favorite in state only; update just the button UI and optionally remove card if filtering favorites-only
+    var nowFav = toggleFavorite(fid);
+    favEl.setAttribute('aria-pressed', nowFav ? 'true' : 'false');
+    favEl.innerHTML = nowFav ? '<i class="bi bi-heart-fill"></i>' : '<i class="bi bi-heart"></i>';
+    if (favoritesOnly && !nowFav) {
+      var cardToRemove = favEl.closest && favEl.closest('.card');
+      if (cardToRemove && cardToRemove.parentNode) { cardToRemove.parentNode.removeChild(cardToRemove); }
+    }
     return;
   }
-  // Details button
   var detailsEl = target.closest && target.closest('[data-details-id]');
   if (detailsEl) {
     var did = Number(detailsEl.getAttribute('data-details-id'));
@@ -500,7 +507,6 @@ checkoutBtn.addEventListener('click', function() {
   alert('Checkout is a placeholder. Implement payment flow here.');
 });
 
-// DETAILS MODAL (Bootstrap)
 var detailsTitleEl = document.getElementById('details-title');
 var detailsImageEl = document.getElementById('details-image');
 var detailsDescEl = document.getElementById('details-desc');
@@ -511,21 +517,18 @@ var detailsModalInstance = null;
 var modalSelectedId = null;
 
 function ensureModalInstance() {
-  // Create Bootstrap modal instance once
   if (!detailsModalInstance && window.bootstrap && bootstrap.Modal) {
     var modalEl = document.getElementById('detailsModal');
     detailsModalInstance = new bootstrap.Modal(modalEl);
   }
 }
 function openDetailsModal(id) {
-  // Show Coffee Details Popup (Bootstrap 5 modal)
   var prod = coffeeData.find(function(p){ return p.id === id; });
   if (!prod) return;
   modalSelectedId = id;
   detailsTitleEl.textContent = prod.name;
   detailsImageEl.src = prod.image;
   detailsImageEl.alt = prod.name;
-  // optional: let browser lazily load modal image
   if (detailsImageEl.setAttribute) { detailsImageEl.setAttribute('loading', 'lazy'); }
   detailsDescEl.textContent = prod.description;
   detailsCategoryEl.textContent = prod.category;
@@ -539,22 +542,23 @@ if (detailsAddBtn) {
   });
 }
 
-// RATING SYSTEM
 function rateCoffee(id, value) {
   if (!ratings[id]) ratings[id] = { total: 0, count: 0 };
   ratings[id].total += value;
   ratings[id].count += 1;
   saveRatings(ratings);
-  renderCards(); // Re-render to update average and stars color
+  // Do not re-render entire list; UI is updated in-place by caller
 }
-// Fixed missing updateStarsAndAverage() function
 function getAverageRating(id) {
   var r = ratings[id];
   if (!r || r.count === 0) return 0;
   return r.total / r.count;
 }
+function getRatingCount(id) {
+  var r = ratings[id];
+  return r ? r.count : 0;
+}
 function updateStarsAndAverage(id, starsWrap, avgEl) {
-  // Update icon classes and colors based on average rating
   var avg = getAverageRating(id);
   var rounded = Math.round(avg);
   var children = starsWrap.children;
@@ -569,20 +573,24 @@ function updateStarsAndAverage(id, starsWrap, avgEl) {
       icon.style.color = '#ccc';
     }
   }
-  avgEl.textContent = 'Average Rating: ' + (avg ? avg.toFixed(1) : 'No ratings yet');
+  var count = getRatingCount(id);
+  if (count === 0) {
+    avgEl.textContent = '';
+  } else {
+    avgEl.textContent = 'Average Rating: ' + avg.toFixed(1);
+  }
 }
 
-// FAVORITES
 function toggleFavorite(id) {
   var idx = favorites.indexOf(id);
-  if (idx === -1) { favorites.push(id); } else { favorites.splice(idx, 1); }
+  var nowFav;
+  if (idx === -1) { favorites.push(id); nowFav = true; }
+  else { favorites.splice(idx, 1); nowFav = false; }
   saveFavorites(favorites);
-  renderCards();
+  return nowFav;
 }
 
 
-// DAILY DISCOUNT OFFER
-// Fixed missing setDailyOffer() function
 function setDailyOffer() {
   var today = new Date();
   var dayKey = today.getFullYear() + '-' + (today.getMonth()+1) + '-' + today.getDate();
@@ -597,30 +605,14 @@ function setDailyOffer() {
   if (offerBox) offerBox.textContent = 'Today\'s Offer: Get ' + data.percent + '% off on any coffee!';
 }
 
-// GREETING FROM CONTACT FORM NAME
-function updateGreetingFromContact() {
-  var raw = localStorage.getItem('contactFeedback');
-  if (!raw) { if (greetingEl) greetingEl.textContent = 'Tell us about your coffee love in the contact form!'; return; }
-  var list = JSON.parse(raw);
-  if (!list || list.length === 0) { if (greetingEl) greetingEl.textContent = 'Tell us about your coffee love in the contact form!'; return; }
-  var last = list[list.length - 1];
-  if (last && last.name) { if (greetingEl) greetingEl.textContent = 'Welcome back, ' + last.name + '! Grab your favorite brew.'; }
-}
-
 // INIT
 function init() {
-  // JSON Update Example with fetch(): always render all products by default
   loadCoffeesFromJSON().finally(function(){
     renderFilters();
     renderCards(); // All cards appear by default here
   });
 
-  // Daily offer 
   setDailyOffer();
-
-
-  // Greeting from saved contact name
-  updateGreetingFromContact();
 
   // Load and show cart
   loadCart();
@@ -674,4 +666,49 @@ window.addEventListener('load', function(){
       if (galleryModal) galleryModal.show();
     });
   });
+
+  // Newsletter signup basic handling
+  var newsletterForm = document.getElementById('newsletter-form');
+  if (newsletterForm) {
+    newsletterForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      var emailInput = document.getElementById('newsletter-email');
+      if (!emailInput) return;
+      var email = (emailInput.value || '').trim();
+      var ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      var btn = newsletterForm.querySelector('button[type="submit"]');
+      if (!ok) {
+        emailInput.classList.add('is-invalid');
+        setTimeout(function(){ emailInput.classList.remove('is-invalid'); }, 1000);
+        return;
+      }
+      var prev = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Subscribing...'; }
+      var saved = JSON.parse(localStorage.getItem('newsletterSubs') || '[]');
+      if (saved.indexOf(email) === -1) saved.push(email);
+      localStorage.setItem('newsletterSubs', JSON.stringify(saved));
+      setTimeout(function(){
+        if (btn) { btn.textContent = 'Subscribed!'; }
+        setTimeout(function(){ if (btn) { btn.disabled = false; btn.textContent = prev || 'Subscribe'; } }, 1200);
+        newsletterForm.reset();
+      }, 500);
+    });
+  }
+
+  // Scroll reveal animations
+  var revealEls = Array.from(document.querySelectorAll('.reveal'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    // Fallback
+    revealEls.forEach(function(el){ el.classList.add('revealed'); });
+  }
 });

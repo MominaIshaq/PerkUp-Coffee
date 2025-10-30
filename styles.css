@@ -4,13 +4,14 @@
  
 }
 
+
 body,
 html {
   margin: 0;
   padding: 0;
-  font-family: 'Roboto', sans-serif;
-  background: #fff8f0;
-  color: #4b2e00;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: #F7EFE5;
+  color: #6f4e37;
   scroll-behavior: smooth; /* smooth anchor + back-to-top */
   scroll-padding-top: 80px; /* prevents anchor links from hiding behind fixed navbar */
   font-size: 16px;
@@ -24,7 +25,7 @@ a {
 h1,
 h2,
 h3 {
-  font-family: 'Pacifico', cursive;
+  font-family: 'Playfair Display', Georgia, serif;
   margin-bottom: 0.5em;
 }
 
@@ -57,15 +58,17 @@ h2 {
 }
 
 /* Logo */
+.brand { display: flex; flex-direction: column; }
 .logo {
   font-size: 2.2rem; /* ~20–30% larger */
   font-weight: 700;
-  color: #ffd166;
+  color: #D4AF37;
   letter-spacing: 2px;
   user-select: none;
   margin: 5px;
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6); /* visibility on bright video */
 }
+.tagline { color: #FFFDF8; font-size: 0.9rem; margin-left: 6px; opacity: 0.95; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
 
 /* Navbar Links */
 .nav-links {
@@ -86,13 +89,13 @@ h2 {
 }
 
 .nav-links li a:hover {
-  color: #ffd166;
+  color: #D4AF37;
   text-decoration: underline;
 }
 
 /* Active nav link highlight (underline + color) */
 .nav-links li a.active {
-  color: #ffd166;
+  color: #D4AF37;
   text-decoration: underline;
   text-underline-offset: 6px;
 }
@@ -105,9 +108,9 @@ h2 {
   -webkit-backdrop-filter: blur(10px);
 }
 /* On scroll, make links coffee-brown for consistency */
-.navbar.scrolled .nav-links a { color: #4b2e00; text-shadow: none; }
-.navbar.scrolled .nav-links a.active { color: #6f4e37; }
-.navbar.scrolled .nav-links a:hover { color: #6f4e37; }
+.navbar.scrolled .nav-links a { color: #4A2C2A; text-shadow: none; }
+.navbar.scrolled .nav-links a.active { color: #D4AF37; }
+.navbar.scrolled .nav-links a:hover { color: #D4AF37; }
 
 /* Mobile nav toggle button */
 .nav-toggle {
@@ -118,7 +121,7 @@ h2 {
   font-size: 1.8rem;
   text-shadow: 0 2px 6px rgba(0,0,0,0.6);
 }
-.navbar.scrolled .nav-toggle { color: #4b2e00; }
+.navbar.scrolled .nav-toggle { color: #4A2C2A; }
 
 @media (max-width: 991.98px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
@@ -166,7 +169,7 @@ h2 {
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
+  background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.6));
   z-index: 1;
 }
 
@@ -176,7 +179,7 @@ h2 {
   z-index: 2;
   margin-bottom: 15%;
   text-align: center;
-  color: #ffd166;
+  color: #FFFDF8;
   max-width: 90%;
   animation: fadeInUp 1s ease forwards;
 }
@@ -199,13 +202,14 @@ h2 {
 
 /* Hero CTA button - matches brand */
 #hero-cta {
-  background: #72543f;
-  color: #ffd166;
+  background: linear-gradient(135deg, #D4AF37, #f6d976);
+  color: #6f4e37;
   border-radius: 12px;
   padding: 0.75rem 1.5rem;
-  box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+  box-shadow: 0 10px 24px rgba(212,175,55,0.35), 0 0 0 2px rgba(247,239,229,0.2) inset;
+  border: 1px solid rgba(212,175,55,0.5);
 }
-#hero-cta:hover { background: #503218; color: #ffd166; }
+#hero-cta:hover { filter: brightness(1.05); box-shadow: 0 14px 28px rgba(212,175,55,0.45), 0 0 0 2px rgba(247,239,229,0.3) inset; }
 
 /* Animation */
 @keyframes fadeInUp {
@@ -222,7 +226,7 @@ h2 {
 /* Coffee Cards Section */
 .coffees-section {
   padding: 3rem 1rem 4rem;
-  background: #fff3e6;
+  background: #F7EFE5;
   margin-top: 96px; /* extra space below fixed transparent navbar */
 }
 
@@ -237,7 +241,7 @@ h2 {
 .card {
   background: #fff;
   border-radius: 15px;
-  box-shadow: 0 10px 15px rgba(111, 78, 55, 0.3);
+  box-shadow: 0 10px 15px rgba(74, 44, 42, 0.22);
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -248,7 +252,7 @@ h2 {
 
 .card:hover {
   transform: scale(1.02);
-  box-shadow: 0 20px 30px rgba(111, 78, 55, 0.5);
+  box-shadow: 0 20px 30px rgba(74, 44, 42, 0.35);
 }
 
 .card img {
@@ -267,7 +271,7 @@ h2 {
   top: 10px;
   left: 10px;
   background: #6f4e37;
-  color: #ffd166;
+  color: #F7EFE5;
   padding: 0.25rem 0.6rem;
   border-radius: 999px;
   font-size: 0.8rem;
@@ -283,7 +287,7 @@ h2 {
 .card-content h3 {
   margin: 0 0 0.5rem;
   color: #6f4e37;
-  font-family: 'Pacifico', cursive;
+  font-family: 'Playfair Display', Georgia, serif;
 }
 
 .card-content p {
@@ -295,31 +299,23 @@ h2 {
 /* Map Section */
 .map-section {
   padding: 3rem 1rem;
-  background: #ffe8c4;
+  background: #F7EFE5;
   text-align: center;
-}
-
-.map-container {
-  max-width: 1100px;
-  margin: 1rem auto;
-  border-radius: 15px;
-  overflow: hidden;
-  box-shadow: 0 10px 20px rgba(111, 78, 55, 0.3);
 }
 
 /* Contact Section */
 .contact-section {
   padding: 3rem 1rem 5rem;
-  background: linear-gradient(180deg, #efe3d5 0%, #e9dccf 40%, #e6d6c6 100%); /* soft coffee gradient behind the form */
+  background: linear-gradient(180deg, #F7EFE5 0%, #F4E8DA 40%, #F0E2D2 100%); /* soft coffee gradient behind the form */
   max-width: 800px;
   margin: 0 auto 3rem;
   border-radius: 15px;
-  box-shadow: 0 15px 25px rgba(111, 78, 55, 0.2);
+  box-shadow: 0 15px 25px rgba(74, 44, 42, 0.18);
 }
 
 .contact-card {
-  background: #fffaf2;
-  border: 1px solid #f2d9bf;
+  background: #FFFDF8;
+  border: 1px solid #E7D7C6;
 }
 
 .contact-section h2 {
@@ -348,7 +344,7 @@ textarea {
   border-radius: 10px;
   border: 2px solid #6f4e37;
   font-size: 1rem;
-  font-family: 'Roboto', sans-serif;
+  font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   resize: vertical;
   transition: border-color 0.3s ease;
 }
@@ -356,13 +352,13 @@ textarea {
 input[type="text"]:focus,
 input[type="email"]:focus,
 textarea:focus {
-  border-color: #ffd166;
+  border-color: #D4AF37;
   outline: none;
 }
 
 button[type="submit"] {
-  background: #6f4e37;
-  color: #ffd166;
+  background: #5e4431;
+  color: #F7EFE5;
   font-weight: 700;
   padding: 0.85rem 1.5rem;
   font-size: 1.2rem;
@@ -374,7 +370,7 @@ button[type="submit"] {
 }
 
 button[type="submit"]:hover {
-  background: #503218;
+  background: #3C2321;
 }
 
 /* Utilities */
@@ -418,9 +414,9 @@ button[type="submit"]:hover {
   color: #fff;
   font-size: 1rem;
   user-select: none;
-  border-top: 2px solid #503218;
+  border-top: 2px solid #3C2321;
 }
-.footer a:hover { color: #ffd166; }
+/* .footer a:hover { color: var(--color-accent); } */
 
 /* Responsive */
 @media (max-width: 600px) {
@@ -490,23 +486,13 @@ button[type="submit"]:hover {
 
 /* Promo Banner */
 .promo-banner {
-  background: #ffd166;
-  color: #4b2e00;
+  background: #caac49;
+  color: #6f4e37;
   text-align: center;
   padding: 0.6rem 1rem;
   border-bottom: 2px solid #6f4e37;
 }
 
-/* Controls */
-.controls {
-  max-width: 1200px;
-  margin: 0.5rem auto 1.25rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  padding: 0 0.5rem;
-}
 .category-filters {
   display: flex;
   flex-wrap: wrap;
@@ -523,7 +509,7 @@ button[type="submit"]:hover {
 }
 .category-filters .chip.active {
   background: #6f4e37;
-  color: #ffd166;
+  color: #F7EFE5;
 }
 .sort-wrap select {
   padding: 0.4rem 0.6rem;
@@ -534,7 +520,7 @@ button[type="submit"]:hover {
 
 /* Styled About Coffee section with warm background and centered layout */
 #about-coffee {
-  background: linear-gradient(180deg, #F5E6CA, #fffaf2);
+  background: linear-gradient(180deg, #F7EFE5, #FFFDF8);
   padding: 60px 0; /* consistent vertical spacing */
 }
 
@@ -542,6 +528,11 @@ button[type="submit"]:hover {
 h1 { font-size: 48px; line-height: 1.15; }
 h2 { font-size: 36px; line-height: 1.2; }
 h3 { font-size: 24px; line-height: 1.25; }
+p  { line-height: 1.6; }
+
+/* Font pairing */
+h1, h2, h3, .h1, .h2, .h3 { font-family: 'Playfair Display', Georgia, serif; }
+body, p, label, input, textarea, select, button, .nav-links a, .price, small { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
 p  { line-height: 1.6; }
 
 /* Heading spacing for Coffee Selection */
@@ -552,13 +543,13 @@ p  { line-height: 1.6; }
 
 /* Coffee Types / Categories: neat cards with hover */
 .type-card {
-  border: 1px solid #f2d9bf;
+  border: 1px solid #E7D7C6;
   border-radius: 14px;
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
 .type-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 22px rgba(111,78,55,0.25);
+  box-shadow: 0 14px 22px rgba(74,44,42,0.2);
 }
 .uniform-image {
   height: 180px;
@@ -567,20 +558,20 @@ p  { line-height: 1.6; }
 
 /* Brewing Tips: soft coffee-toned boxes */
 #brewing-tips .border {
-  background: #fff8f0;
-  border-color: #f2d9bf !important;
-  box-shadow: 0 6px 14px rgba(111,78,55,0.15);
+  background: #FFFDF8;
+  border-color: #E7D7C6 !important;
+  box-shadow: 0 6px 14px rgba(74,44,42,0.14);
 }
 
 /* Testimonials: light beige background and rounded cards */
 /* Testimonials section spacing and theme */
 #testimonials {
-  background: linear-gradient(180deg, #fff8f0, #F5E6CA);
+  background: linear-gradient(180deg, #F7EFE5, #FFFDF8);
   padding: 60px 0; /* consistent vertical rhythm */
 }
 #testimonials .card {
   border-radius: 14px;
-  border: 1px solid #f2d9bf;
+  border: 1px solid #E7D7C6;
 }
 /* Carousel smooth slide + center card focus */
 #testimonials .carousel-item { transition: transform 0.6s ease, opacity 0.6s ease; }
@@ -601,7 +592,7 @@ p  { line-height: 1.6; }
 #testimonials .carousel-indicators [data-bs-target] {
   background-color: #6f4e37;
 }
-#testimonials .carousel-indicators .active { background-color: #cbb994; }
+#testimonials .carousel-indicators .active { background-color: #D4AF37; }
 
 /* Improve star rating visibility */
 .card-content [data-rate] i {
@@ -621,7 +612,7 @@ p  { line-height: 1.6; }
 }
 #gallery img:hover {
   transform: scale(1.03);
-  box-shadow: 0 12px 20px rgba(111,78,55,0.25);
+  box-shadow: 0 12px 20px rgba(74,44,42,0.2);
 }
 
 /* Slightly increase spacing on small screens to avoid compact stacking */
@@ -640,13 +631,13 @@ p  { line-height: 1.6; }
 /* Footer: larger and subtle coffee texture */
 .footer {
   padding: 3.5rem 1rem; /* slightly larger */
-  background-image: repeating-linear-gradient(
+  /* background-image: repeating-linear-gradient(
     45deg,
     rgba(255, 255, 255, 0.03) 0px,
     rgba(255, 255, 255, 0.03) 3px,
     rgba(0, 0, 0, 0.03) 3px,
     rgba(0, 0, 0, 0.03) 6px
-  );
+  ); */
 }
 
 /* Add to Cart: subtle hover animation */
@@ -654,29 +645,29 @@ p  { line-height: 1.6; }
   transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 .btn-add:hover {
-  background: #503218;
+  background: #3C2321;
   transform: translateY(-1px);
-  box-shadow: 0 8px 16px rgba(111, 78, 55, 0.25);
+  box-shadow: 0 8px 16px rgba(74, 44, 42, 0.22);
 }
 
 /* FAQ: Bootstrap accordion with coffee theme */
-#faq { background: rgb(250,248,245); }
+#faq { background: #F7EFE5; }
 #faq .accordion-item {
   border-radius: 12px;
   overflow: hidden;
-  border: 1px solid #f2d9bf;
+  border: 1px solid #E7D7C6;
 }
 #faq .accordion-button {
-  background: #fffaf2;
-  color: #4b2e00;
+  background: #FFFDF8;
+  color: #6f4e37;
 }
 #faq .accordion-button:not(.collapsed) {
-  background: #F5E6CA;
+  background: #F4E8DA;
   color: #6f4e37;
   box-shadow: none;
 }
 #faq .accordion-button:focus {
-  box-shadow: 0 0 0 0.1rem rgba(111,78,55,0.25);
+  box-shadow: 0 0 0 0.1rem rgba(74,44,42,0.25);
 }
 /* Accordion chevron rotation */
 #faq .accordion-button::after {
@@ -688,11 +679,11 @@ p  { line-height: 1.6; }
 
 /* Contact & Feedback: soft gradient background that matches theme */
 .contact-section {
-  background: linear-gradient(180deg, #fff3e6, #fffaf2);
+  background: linear-gradient(180deg, #F7EFE5, #FFFDF8);
 }
 .contact-card {
-  background: #fffaf2;
-  border: 1px solid #f2d9bf;
+  background: #FFFDF8;
+  border: 1px solid #E7D7C6;
 }
 
 /* Card footer */
@@ -707,21 +698,18 @@ p  { line-height: 1.6; }
 }
 
 .price {
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 1.1rem;
   color: #6f4e37;
 }
 
 .btn-add {
   background: #6f4e37;
-  color: #ffd166;
+  color: #F7EFE5;
   border: none;
   padding: 0.5rem 0.9rem;
   border-radius: 8px;
   cursor: pointer;
-}
-
-.btn-add:hover {
-  background: #503218;
 }
 
 /* Generic button states */
@@ -735,15 +723,15 @@ p  { line-height: 1.6; }
 }
 .btn:focus-visible, button:focus-visible {
   outline: none;
-  box-shadow: 0 0 0 3px rgba(111,78,55,0.25);
+  box-shadow: 0 0 0 3px rgba(74,44,42,0.25);
 }
 .btn:hover, button:hover { transform: translateY(-1px); }
 .btn:active, button:active { transform: translateY(0); }
 
 /* Cart Button */
 .cart-button {
-  background: #ffd166;
-  color: #4b2e00;
+  background: #D4AF37;
+  color: #6f4e37;
   border: none;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
@@ -753,7 +741,7 @@ p  { line-height: 1.6; }
 
 .cart-count {
   background: #6f4e37;
-  color: #ffd166;
+  color: #F7EFE5;
   padding: 0.1rem 0.45rem;
   border-radius: 999px;
   margin-left: 0.35rem;
@@ -782,7 +770,7 @@ p  { line-height: 1.6; }
   top: 0;
   height: 100%;
   width: min(420px, 100%);
-  background: #fff8f0;
+  background: #F7EFE5;
   box-shadow: -10px 0 25px rgba(0, 0, 0, 0.25);
   display: flex;
   flex-direction: column;
@@ -801,7 +789,7 @@ p  { line-height: 1.6; }
   background: transparent;
   border: none;
   font-size: 1.5rem;
-  color: #ffd166;
+  color: #F7EFE5;
   cursor: pointer;
 }
 
@@ -876,5 +864,13 @@ p  { line-height: 1.6; }
 
 .btn-primary {
   background: #6f4e37;
-  color: #ffd166;
+  color: #F7EFE5;
 }
+
+/* Favorite heart styles */
+.fav-btn { background: transparent; border: 1px solid #E7D7C6; color: #D4AF37; padding: 0.35rem 0.6rem; border-radius: 8px; margin-top: 0.5rem; }
+.fav-btn[aria-pressed="true"] { color: #D4AF37; border-color: #D4AF37; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 600ms ease; }
+.reveal.revealed { opacity: 1; transform: translateY(0); }

@@ -10,17 +10,19 @@
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
     integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:wght@400;700&display=swap"
-    rel="stylesheet" />
-  <!-- Favicon: simple coffee cup SVG as data URL for brand feel -->
-  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="12" fill="%236F4E37"/%3E%3Cpath d="M44 24H20v14a10 10 0 0 0 10 10h4a10 10 0 0 0 10-10V24z" fill="%23F5E6CA"/%3E%3Cpath d="M44 28h4a6 6 0 0 1 0 12h-4" stroke="%23F5E6CA" stroke-width="4" fill="none"/%3E%3C/svg%3E'>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="12" fill="%234A2C2A"/%3E%3Cpath d="M44 24H20v14a10 10 0 0 0 10 10h4a10 10 0 0 0 10-10V24z" fill="%23F7EFE5"/%3E%3Cpath d="M44 28h4a6 6 0 0 1 0 12h-4" stroke="%23F7EFE5" stroke-width="4" fill="none"/%3E%3C/svg%3E'>
 </head>
 
 <body>
 
-  <header id="header" class="fixed">
+  <header id="header">
     <nav class="navbar">
-      <div class="logo">PerkUp Coffee</div>
+      <div class="brand">
+        <div class="logo">PerkUp Coffee</div>
+        <!-- <div class="tagline" aria-label="Brand tagline">Brewed with Passion &amp; Purpose</div> -->
+      </div>
       <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-controls="primary-navigation" aria-expanded="false">
         <i class="bi bi-list" aria-hidden="true"></i>
       </button>
@@ -36,7 +38,7 @@
     </nav>
     <section id="hero" class="hero-section">
       <div class="slider">
-        <video autoplay muted loop class="background-video">
+        <video autoplay muted loop playsinline preload="metadata" class="background-video">
           <source src="cofee beans.mp4" type="video/mp4" />
           Sorry, your browser doesn't support the video tag.
         </video>
@@ -44,7 +46,6 @@
         <div class="slider-content">
           <h1 class="fade-in">Welcome to PerkUp Coffee</h1>
           <p class="fade-in delay">Experience the aroma of freshly brewed perfection</p>
-          <!-- CTA: Guide users into the shop section -->
           <a href="#coffees" class="btn btn-lg  mt-3" id="hero-cta" aria-label="Shop coffee now">Shop Now</a>
         </div>
       </div>
@@ -60,7 +61,7 @@
   </div>
 
   <main>
-    <section id="coffees" class="coffees-section">
+    <section id="coffees" class="coffees-section reveal">
       <h2>Our Coffee Selection</h2>
       <div class="container">
         <div class="row g-2 align-items-center mb-3">
@@ -89,21 +90,64 @@
       </div>
       <div class="cards-container" id="coffee-cards"></div>
     </section>
-
-   
-
-    <!-- About Coffee Section -->
-    <section id="about-coffee" class="py-5 bg-light">
+    
+    
+    <!-- cofee types -->
+        <section id="coffee-types" class="py-5 reveal">
+          <div class="container">
+            <h2 class="text-center mb-4">Our Coffee Types</h2>
+            <div class="row g-4">
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm type-card">
+                  <img src="images/img2.jfif" class="card-img-top uniform-image" alt="Espresso" loading="lazy">
+                  <div class="card-body">
+                    <h5 class="card-title">Espresso</h5>
+                    <p class="card-text">A strong, concentrated shot with a bold flavor.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm type-card">
+                  <img src="images/img3.jpg" class="card-img-top uniform-image" alt="Cappuccino" loading="lazy">
+                  <div class="card-body">
+                    <h5 class="card-title">Cappuccino</h5>
+                    <p class="card-text">Espresso with steamed milk and a layer of foam.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm type-card">
+                  <img src="images/img4.jpg" class="card-img-top uniform-image" alt="Latte" loading="lazy">
+                  <div class="card-body">
+                    <h5 class="card-title">Latte</h5>
+                    <p class="card-text">Smooth espresso blended with creamy steamed milk.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="col-12 col-md-6 col-lg-3">
+                <div class="card h-100 shadow-sm type-card">
+                  <img src="images/img5.jpg" class="card-img-top uniform-image" alt="Americano" loading="lazy">
+                  <div class="card-body">
+                    <h5 class="card-title">Americano</h5>
+                    <p class="card-text">Espresso topped with hot water for a milder taste.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+<!-- about cofee -->
+    <section id="about-coffee" class="py-5 bg-light reveal">
       <div class="container">
         <h2 class="text-center mb-4"><i class="bi bi-cup-hot me-2" aria-hidden="true"></i>About Coffee</h2>
         <div class="row align-items-center g-4">
           <div class="col-12 col-lg-6">
-            <h3 class="h5 mb-2" style="color:#6f4e37;">A Brief History</h3>
-            <p class="lead" style="color:#4b2e00;">
+            <h3 class="h5 mb-2">A Brief History</h3>
+            <p class="lead">
               Coffee has a rich history that traces back to ancient Ethiopia and traveled across the world, inspiring culture,
               conversation, and creativity.
             </p>
-            <p class="mb-0" style="color:#4b2e00;">
+            <p class="mb-0">
               Today, coffee is enjoyed in countless forms—shared in cafés, brewed at home, and celebrated in every cup.
             </p>
           </div>
@@ -114,7 +158,6 @@
             <img src="images/img8.jfif" class="img-fluid rounded shadow" alt="Latte art" loading="lazy">
           </div>
         </div>
-        <!-- Contact Information Section (Static) -->
         <div class="row text-center mt-4 g-3">
           <div class="col-12 col-md-3">
             <div class="p-3 border rounded h-100">
@@ -147,55 +190,25 @@
         </div>
       </div>
     </section>
-
-    <!-- Coffee Types / Categories Section -->
-    <section id="coffee-types" class="py-5">
+    <!-- our story -->
+    <section id="our-story" class="py-5 reveal">
       <div class="container">
-        <h2 class="text-center mb-4">Our Coffee Types</h2>
-        <!-- Created static info cards using Bootstrap grid -->
-        <div class="row g-4">
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 shadow-sm type-card">
-              <img src="images/img2.jfif" class="card-img-top uniform-image" alt="Espresso" loading="lazy">
-              <div class="card-body">
-                <h5 class="card-title">Espresso</h5>
-                <p class="card-text">A strong, concentrated shot with a bold flavor.</p>
-              </div>
-            </div>
+        <h2 class="text-center mb-4">Our Story</h2>
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-lg-6">
+            <img src="images/img6.webp" class="img-fluid rounded shadow" alt="Our coffee shop">
           </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 shadow-sm type-card">
-              <img src="images/img3.jpg" class="card-img-top uniform-image" alt="Cappuccino" loading="lazy">
-              <div class="card-body">
-                <h5 class="card-title">Cappuccino</h5>
-                <p class="card-text">Espresso with steamed milk and a layer of foam.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 shadow-sm type-card">
-              <img src="images/img4.jpg" class="card-img-top uniform-image" alt="Latte" loading="lazy">
-              <div class="card-body">
-                <h5 class="card-title">Latte</h5>
-                <p class="card-text">Smooth espresso blended with creamy steamed milk.</p>
-              </div>
-            </div>
-          </div>
-          <div class="col-12 col-md-6 col-lg-3">
-            <div class="card h-100 shadow-sm type-card">
-              <img src="images/img5.jpg" class="card-img-top uniform-image" alt="Americano" loading="lazy">
-              <div class="card-body">
-                <h5 class="card-title">Americano</h5>
-                <p class="card-text">Espresso topped with hot water for a milder taste.</p>
-              </div>
-            </div>
+          <div class="col-12 col-lg-6">
+            <p class="lead">
+              We started with a simple mission: serve coffee that brings people together.
+              From sourcing quality beans to crafting comforting spaces, our passion is in every cup.
+            </p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Brewing Tips Section -->
-    <section id="brewing-tips" class="py-5 bg-light">
+    <section id="brewing-tips" class="py-5 bg-light reveal">
       <div class="container">
         <h2 class="text-center mb-4">Brewing Tips</h2>
         <p class="text-center mb-4">Brew it like a barista at home!</p>
@@ -232,96 +245,75 @@
       </div>
     </section>
 
-    <!-- Our Story / About Us Section -->
-    <section id="our-story" class="py-5">
-      <div class="container">
-        <h2 class="text-center mb-4">Our Story</h2>
-        <div class="row g-4 align-items-center">
-          <div class="col-12 col-lg-6">
-            <img src="images/img6.webp" class="img-fluid rounded shadow" alt="Our coffee shop">
-          </div>
-          <div class="col-12 col-lg-6">
-            <p class="lead" style="color:#4b2e00;">
-              We started with a simple mission: serve coffee that brings people together.
-              From sourcing quality beans to crafting comforting spaces, our passion is in every cup.
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
 
-    <!-- Testimonials Section -->
-    <section id="testimonials" class="py-5 bg-light">
+    <section id="testimonials" class="py-5 bg-light reveal">
       <div class="container">
         <h2 class="text-center mb-4">What Our Customers Say</h2>
-
-        <!-- Beginner note: We use Bootstrap's Carousel. Each slide contains up to 3 cards.
-             Using responsive display classes so:
-             - Mobile: only the first card shows
-             - Tablet (md): 2 cards show
-             - Desktop (lg+): 3 cards show -->
         <div id="testimonialsCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="4000">
-          <!-- Dots for manual control -->
           <div class="carousel-indicators">
             <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
             <button type="button" data-bs-target="#testimonialsCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
           </div>
 
           <div class="carousel-inner">
-            <!-- Slide 1 -->
             <div class="carousel-item active">
               <div class="row g-4">
                 <div class="col-12 col-md-6 col-lg-4">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“Best latte in town. Cozy vibes and friendly staff. Lorem ipsum dolor sit amet consectetur adipisicing elit. Maiores ipsa neque harum magni iste, obcaecati earum consequuntur quo laudantium consectetur id nesciunt voluptates modi sit iure nisi nobis facilis asperiores.”</p>
-                      <small class="text-muted">— Ayesha</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Ayesha</strong><div class="small text-muted">Regular Customer</div></div></div>
+                      <p class="fst-italic mb-2">“Best latte in town. Cozy vibes, rich aroma, and the friendliest baristas.” Lorem ipsum dolor sit amet, consectetur adipisicing elit. Aperiam aliquam nam consectetur, optio non asperiores repellendus et reprehenderit doloribus. Quam suscipit harum, minus eveniet libero optio obcaecati modi! Ipsam, consequuntur?</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 5 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“Their espresso is rich and smooth. Perfect start to my day. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Laboriosam autem quae cumque quam blanditiis alias expedita placeat fuga! Tenetur, sed quas! Obcaecati, ex corporis fugiat distinctio aut culpa consectetur minima?”</p>
-                      <small class="text-muted">— Omar</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Omar</strong><div class="small text-muted">Commuter</div></div></div>
+                      <p class="fst-italic mb-2">“Their espresso is rich and smooth — the perfect start to my morning.” Lorem, ipsum dolor sit amet consectetur adipisicing elit. Magni nostrum facilis asperiores obcaecati accusamus aperiam ut? Esse optio quia deserunt error! Consectetur voluptate soluta quaerat excepturi ab ullam neque culpa!</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4 d-none d-lg-block">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“Love the aroma and the seasonal specials! Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio quibusdam ex tempore laborum vero odio. Eum, molestiae mollitia impedit porro rerum dolor excepturi tempora voluptas? Aliquam temporibus sunt cupiditate dignissimos!”</p>
-                      <small class="text-muted">— Fatima</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Fatima</strong><div class="small text-muted">Latte Lover</div></div></div>
+                      <p class="fst-italic mb-2">“Seasonal specials are creative and delicious. The café feels like home.” Lorem ipsum dolor sit, amet consectetur adipisicing elit. Doloremque tempore amet ad earum illo reiciendis est veritatis id aperiam quidem, doloribus nisi repellat asperiores nam illum nemo neque vitae quos!</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 5 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            <!-- Slide 2 -->
             <div class="carousel-item">
               <div class="row g-4">
                 <div class="col-12 col-md-6 col-lg-4">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“Warm atmosphere and the cappuccino foam is perfect. Lorem ipsum dolor sit amet consectetur adipisicing elit. Recusandae repellendus doloremque veniam molestias voluptatum nostrum incidunt ad quae, minima, labore esse modi. Quidem temporibus, saepe ipsum sit veritatis amet reprehenderit. ”</p>
-                      <small class="text-muted">— Zainab</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Zainab</strong><div class="small text-muted">Designer</div></div></div>
+                      <p class="fst-italic mb-2">“Warm atmosphere and silky cappuccino foam — my daily creative fuel.” Lorem ipsum dolor sit, amet consectetur adipisicing elit. Pariatur iste eos neque nam maxime accusantium tenetur fuga, sequi laudantium saepe illum fugiat culpa impedit eum aspernatur! Iste, fugiat? Enim, distinctio.</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4 d-none d-md-block">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“Great beans and friendly baristas—highly recommend. Lorem ipsum dolor sit amet consectetur, adipisicing elit. Illo, necessitatibus ipsum. Dolor dolores tenetur aperiam vitae nemo neque expedita molestiae id accusamus minima? Doloremque, molestiae? Veritatis eius eligendi autem nostrum! ”</p>
-                      <small class="text-muted">— Ali</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Ali</strong><div class="small text-muted">Coffee Enthusiast</div></div></div>
+                      <p class="fst-italic mb-2">“Top-notch beans and genuinely friendly baristas — highly recommend.” Lorem ipsum dolor, sit amet consectetur adipisicing elit. Natus, ex ullam vitae nihil, modi sunt voluptatibus molestias quaerat tempore suscipit voluptate minima nam? Quod reiciendis officiis consequuntur neque, odit minus.</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 5 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
                     </div>
                   </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4 d-none d-lg-block">
                   <div class="card h-100 shadow-sm">
                     <div class="card-body">
-                      <p class="fst-italic mb-1">“My go-to place for cold brew—smooth and refreshing. Lorem ipsum dolor sit amet, consectetur adipisicing elit. Architecto molestias ea dicta nam voluptatum, voluptatibus eligendi ipsa quibusdam quod, distinctio dolores natus odio ducimus debitis officiis adipisci. Qui, accusantium ullam.”</p>
-                      <small class="text-muted">— Sara</small>
+                      <div class="d-flex align-items-center mb-2 gap-2"><i class="bi bi-person-circle fs-3 text-secondary"></i><div><strong>Sara</strong><div class="small text-muted">Student</div></div></div>
+                      <p class="fst-italic mb-2">“My go-to for cold brew — smooth, refreshing, and perfectly balanced.” Lorem ipsum dolor sit amet consectetur adipisicing elit. Libero, quibusdam quasi minus quas corrupti repellendus ex veritatis praesentium! Laudantium, mollitia minus. Eligendi cupiditate consectetur minus ipsum excepturi, tenetur doloribus deserunt.</p>
+                      <div class="text-warning mb-1" aria-label="Rating: 4 out of 5"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star"></i></div>
                     </div>
                   </div>
                 </div>
@@ -329,7 +321,6 @@
             </div>
           </div>
 
-          <!-- Arrows for manual control -->
           <button class="carousel-control-prev" type="button" data-bs-target="#testimonialsCarousel" data-bs-slide="prev" aria-label="Previous slide">
             <span class="carousel-control-prev-icon" aria-hidden="true"></span>
             <span class="visually-hidden">Previous</span>
@@ -342,8 +333,7 @@
       </div>
     </section>
 
-    <!-- Gallery Section -->
-    <section id="gallery" class="py-5">
+    <section id="gallery" class="py-5 reveal">
       <div class="container">
         <h2 class="text-center mb-4">Gallery</h2>
         <div class="row g-3">
@@ -361,8 +351,7 @@
 
    
 
-    <!-- FAQ Section (Bootstrap Accordion) -->
-    <section id="faq" class="py-5">
+    <section id="faq" class="py-5 reveal">
       <div class="container">
         <h2 class="text-center mb-4">FAQ</h2>
         <div class="accordion shadow-sm" id="faqAccordion">
@@ -410,7 +399,7 @@
       </div>
     </section>
 
-    <section id="map" class="map-section">
+    <section id="map" class="map-section reveal">
       <div class="container">
         <h2>Find Us</h2>
         <div class="row justify-content-center">
@@ -426,8 +415,7 @@
       </div>
     </section>
     <br>
-    <br>
-    <section id="contact" class="contact-section">
+    <section id="contact" class="contact-section reveal">
       <div class="container">
         <h2>Contact Us & Feedback</h2>
         <div class="row justify-content-center">
@@ -435,16 +423,16 @@
             <div class="card shadow contact-card">
               <div class="card-body p-4">
                 <form id="contact-form" novalidate>
-                  <label for="name"><i class="bi bi-person me-1" aria-hidden="true"></i> Name:</label>
+                  <label for="name"><i class="bi bi-person me-1" aria-hidden="true"></i> Name <span class="text-danger" aria-hidden="true"></span>:</label>
                   <input type="text" id="name" name="name" class="form-control mb-1" required placeholder="Your name" />
                   <small class="text-danger d-block mb-2" id="error-name" aria-live="polite"></small>
 
-                  <label for="email"><i class="bi bi-envelope me-1" aria-hidden="true"></i> Email:</label>
+                  <label for="email"><i class="bi bi-envelope me-1" aria-hidden="true"></i> Email <span class="text-danger" aria-hidden="true"></span>:</label>
                   <input type="email" id="email" name="email" class="form-control mb-1" required
                     placeholder="you@example.com" />
                   <small class="text-danger d-block mb-2" id="error-email" aria-live="polite"></small>
 
-                  <label for="message"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i> Message / Feedback:</label>
+                  <label for="message"><i class="bi bi-chat-dots me-1" aria-hidden="true"></i> Message / Feedback <span class="text-danger" aria-hidden="true"></span>:</label>
                   <textarea id="message" name="message" rows="5" class="form-control mb-1" required
                     placeholder="Your message here..."></textarea>
                   <small class="text-danger d-block mb-2" id="error-message" aria-live="polite"></small>
@@ -464,11 +452,18 @@
   <footer class="footer">
     <div class="container text-center">
       <p class="mb-2">© <span id="year"></span> PerkUp Coffee. All rights reserved.</p>
+      <form id="newsletter-form" class="newsletter d-flex flex-column flex-sm-row justify-content-center gap-2 mt-2" novalidate>
+        <label for="newsletter-email" class="visually-hidden">Email address</label>
+        <input type="email" id="newsletter-email" class="form-control" placeholder="Join our newsletter" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
       <div class="mt-3">
         <div class="quick-links d-flex justify-content-center gap-3 small">
           <a href="#hero" class="link-light text-decoration-none">Home</a>
           <a href="#coffees" class="link-light text-decoration-none">Our Coffees</a>
           <a href="#contact" class="link-light text-decoration-none">Contact</a>
+          <a href="#" class="link-light text-decoration-none">Privacy Policy</a>
+          <a href="#" class="link-light text-decoration-none">Terms</a>
         </div>
         <div class="social mt-2 d-flex justify-content-center gap-3">
           <a href="#" aria-label="Facebook" class="link-light"><i class="bi bi-facebook"></i></a>
@@ -482,6 +477,7 @@
   <button id="back-to-top" class="back-to-top" aria-label="Back to top">
     <i class="bi bi-arrow-up" aria-hidden="true"></i>
   </button>
+  <!-- cart modal -->
   <div id="cart-modal" class="cart-modal hidden" aria-hidden="true" role="dialog" aria-labelledby="cart-title">
     <div class="cart-backdrop" id="cart-backdrop"></div>
     <div class="cart-panel">
